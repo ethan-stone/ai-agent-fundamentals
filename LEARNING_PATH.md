@@ -1,5 +1,7 @@
 # AI Agent Fundamentals Learning Path
 
+Continue with [Agent engineering, one session at a time](AGENT_ENGINEERING.md) for the follow-up course on harnesses, memory, proactive agents and swarms.
+
 ## Purpose
 
 This document defines a formal learning path for this repository. It is intended to:
