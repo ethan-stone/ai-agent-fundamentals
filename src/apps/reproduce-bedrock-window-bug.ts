@@ -1,4 +1,4 @@
-import { BedrockModel, Message, SlidingWindowConversationManager, TextBlock } from "@strands-agents/sdk";
+import { Agent, BedrockModel, Message, SlidingWindowConversationManager, TextBlock } from "@strands-agents/sdk";
 
 function createTextMessage(role: "user" | "assistant", text: string): Message {
   return new Message({
@@ -20,20 +20,14 @@ function summarizeMessage(message: Message): string {
 }
 
 function trimWithSlidingWindow(messages: Message[], windowSize: number): Message[] {
-  const trimmedMessages = [...messages];
+  const agent = new Agent({ messages: [...messages] });
   const manager = new SlidingWindowConversationManager({
     windowSize,
     shouldTruncateResults: false,
   });
 
-  manager.reduce({
-    agent: {
-      messages: trimmedMessages,
-    } as never,
-    error: undefined as never,
-  });
-
-  return trimmedMessages;
+  manager.reduce({ agent, model: agent.model, error: undefined });
+  return agent.messages;
 }
 
 function validateStart(messages: Message[]): string[] {

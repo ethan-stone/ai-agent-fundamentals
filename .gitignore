@@ -36,3 +36,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 traces
 data/*.sqlite
 data/*.sqlite-*
+
+# Local evaluation runs
+evals/results/

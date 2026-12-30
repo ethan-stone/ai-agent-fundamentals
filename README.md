@@ -2,6 +2,8 @@
 
 This repo contains a minimal Bedrock-backed REPL agent for learning core AI agent runtime concepts.
 
+Follow the [agent engineering curriculum](AGENT_ENGINEERING.md) for guided exercises using this codebase.
+
 ## Project Layout
 
 The codebase is organized in two layers:
@@ -21,13 +23,14 @@ Current app entrypoints:
 
 - `src/apps/custom-repl-agent.ts`
 - `src/apps/strands-repl-agent.ts`
+- `src/apps/strands-multi-agent-repl.ts`
 - `src/apps/evals.ts`
 - `src/apps/analyze-evals.ts`
 
 ## Install
 
 ```bash
-bun install
+bun install --frozen-lockfile
 ```
 
 ## Tracing
@@ -80,10 +83,12 @@ You can inspect collector logs with:
 docker compose logs -f otel-collector
 ```
 
-## Test
+## Local checks
+
+Run the TypeScript compiler and unit tests without calling Bedrock. Use `bun run typecheck` or `bun test` to run them separately.
 
 ```bash
-bun test
+bun run check
 ```
 
 ## Database
@@ -186,10 +191,11 @@ This entrypoint uses the agents-as-tools pattern:
 The Strands version uses:
 
 - `SessionManager` for native Strands session persistence
-- `S3Storage` backed by the S3 bucket configured for this repo
-- `SlidingWindowConversationManager` for model-facing conversation trimming
+- `STRANDS_SESSION_STORAGE` to select native S3 (`native`, the default), custom S3 (`custom`) or local SQLite (`sqlite`)
 - `STRANDS_CONVERSATION_MANAGER=safe|summarizing` to compare a Bedrock-safe trimming manager with a custom summarizing manager in the Strands REPL
 - the same local workspace tools as the hand-rolled agent
+
+Both REPLs use the Strands 1.x `conversationManager` option for their custom trimming and summarization hooks. Strands warns at startup that these hooks need migration to `contextManager` before upgrading to 2.x.
 
 Optional env vars for the Strands entrypoint:
 

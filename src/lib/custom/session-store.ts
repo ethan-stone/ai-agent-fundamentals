@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { createClient, type Client } from "@libsql/client";
 import type { Message } from "@aws-sdk/client-bedrock-runtime";
@@ -55,6 +55,7 @@ export class SqliteSessionStore implements SessionStore {
   private initialized = false;
 
   constructor(private readonly dbPath: string = DEFAULT_DB_PATH) {
+    mkdirSync(dirname(dbPath), { recursive: true });
     this.client = createClient({ url: `file:${dbPath}` });
     this.db = drizzle(this.client);
   }
@@ -64,7 +65,6 @@ export class SqliteSessionStore implements SessionStore {
       return;
     }
 
-    await mkdir(dirname(this.dbPath), { recursive: true });
     await this.client.execute("PRAGMA foreign_keys = ON;");
     await runMigrations(this.dbPath);
     this.initialized = true;

@@ -15,7 +15,7 @@ function createTextMessage(role: "user" | "assistant", text: string): Message {
 describe("sqlite memory store", () => {
   test("persists messages and conversation summary by session id", async () => {
     const tempDir = await mkdtemp(join(tmpdir(), "agent-memory-store-"));
-    const store = await createSqliteSessionStore(join(tempDir, "memory.sqlite"));
+    const store = await createSqliteSessionStore(join(tempDir, "data", "memory.sqlite"));
 
     await store.ensureSession("session-a");
     await store.appendMessages("session-a", [
@@ -52,7 +52,7 @@ describe("sqlite memory store", () => {
 
   test("clears session memory without deleting the session record", async () => {
     const tempDir = await mkdtemp(join(tmpdir(), "agent-memory-store-"));
-    const store = await createSqliteSessionStore(join(tempDir, "memory.sqlite"));
+    const store = await createSqliteSessionStore(join(tempDir, "data", "memory.sqlite"));
 
     await store.ensureSession("session-b");
     await store.appendMessages("session-b", [createTextMessage("user", "Hello")]);
